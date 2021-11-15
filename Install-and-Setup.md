@@ -16,10 +16,18 @@ Trying again, `ng -v` looks fine now. It gives a list of commands. Not what I ex
 
 I navigate back to my repo for Angular and try out the build command
 ```
-ng build --prod --baseHref=” https://alec-m13.github.io/Angular/”
+ng build --prod --baseHref="https://alec-m13.github.io/Angular/"
 ```
 This threw an error about not being in an Angular project. Sweet, I thought that's what I was doing with this command but oh well. Finding how to start an Angular project shouldn't be too hard, at least Angular said something. I found a [tutorial](https://angular.io/tutorial/toh-pt0) from Angular about starting a project. It is alarming that the first sentence is that you need to set up an environment, but whatever.
 
 The Angular page [here](https://angular.io/guide/setup-local) talks about this. I run `ng new Angular` (naming my project Angular, same as the repo) and it prompts some questions. Angular routing seems good because it avoids server interaction and I have no server access on my static page. Which type of CSS? Jekyll uses Sass (and probably the rest too but Sass in the previous tutorial) so I'll choose that. It then created some stuff and started installing packages via npm. I hope this doesn't freeze up, I can't tell if npm and nvm are enemies or not. Nope, all good.
 
-This is supposed to create a basic welcome app. I don't know how to check if that's the case, so that's my next step: figuring out how to see if this worked.
+This is supposed to create a basic welcome app. I don't know how to check if that's the case, so that's my next step: figuring out how to see if this worked. The original tutorial had me call `ng build` with some options but my Angular complained about or didn't recognize those options, so I just ran `ng build`. I had to `cd` into the Angular Angular folder, one layer down from the repo Angular folder. Build seems to have done something. I'll push these changes to GitHub and see if I can find a web app.
+
+I quickly gave up there. It's not part og the GitHub Pages repo so it probably won't be built into a website, at least not without some more work. But I read the readme in the Angular project and that had some directions for locally hosting/testing so I'll try that instead. Basically it's just `ng serve`. I can access it at `localhost:4200` (is this a 420 reference?) and it works! Cool. Now to figure out how to put this on my website.
+
+I found another tutorial [here](https://medium.com/tech-insights/how-to-deploy-angular-apps-to-github-pages-gh-pages-896c4e10f9b4) which mentions an angular github pages tool which sounds very relevant. It's called `angular-cli-ghpages`. I get it by running `npm i anular-cli-ghpages --save-dev` from my home directory in bash. It looks like it worked, no complaints from npm or anything. This may have enabled the options which were missing earlier? The `--prod` option still says deprecated, but the `--baseHref` seems fine. Also, embarassing side note, my copy-paste included a nonstandard quotation mark character and an extra space that I didn't catch. Maybe that's what the problem was earlier from the other tutorial. Whatever the case the build seems to have worked.
+
+Up next is an angular version of git push. That required a username and password so it probably did the git calls directly. Cool, except now I have to enter my password every time I do this. Maybe there's a way to stash it? Either way, minor inconvenience at most. Did it work? YES!!! I can't belive it! I now have an Angular app running on the world wide web through GitHub Pages! It's [here](https://alec-m13.github.io/Angular/).
+
+Next steps: make this app my own instead of the template. I will be making an android mobile app later on this year, since that's my next language, and I already came up with an idea for it. I will make this web app the same game which I have come up with for that, so I'll end up rewriting the game twice in two contexts. Let's see how it goes! The setup is done and it only took 2 hours. I've had much, much worse in the past.
