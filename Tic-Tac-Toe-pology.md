@@ -1,6 +1,4 @@
-I like the idea of using this game as my go-to for all programming systems. As such I won't describe the theory of the game here in a totally introductory way. Instead I'll later make a description of the game and put it somewhere more global. If I ever figure out an analysis of it I'll put it there too. Here I'll just describe enough to get the game coded up and working.
-
-I have to start by designing its build. It's a tic-tac-toe game with an extra rule involving topological quotients (i.e. portals). After a little thought it will be more fun (and quite possibly better) to build this game locally, i.e. to define tiles, rather than globally defining the board first.
+The game is tic-tac-toe with an extra rule involving topological quotients (i.e. portals). After a little thought it will be more fun (and quite possibly better) to build this game locally, i.e. to define tiles, rather than globally defining the board first.
 
 # Board Structure
 
