@@ -10,4 +10,4 @@ I made one change and saw it in my local version of the app. I want to see if I 
 
 I did this to my changed version and after a little time it worked. The live version [here](https://alec-m13.github.io/Angular) reflected the changes. Whew.
 
-One hurdle right off the bat: I chose sass instead of css. I will have to remember that whenever I add stylesheets. The first step after changing the title (which is the change above) is in the project-wide css, which for me is project-wide sass. I have to learn sass for this. No problem, it's probably not hard. Without learning any of what sass is, I just removed all semicolons and curly braces and fixed the tabs from spaces (monsters) to tab indents. Compiled, all is good.
+One hurdle right off the bat: I chose sass instead of css. I will have to remember that whenever I add stylesheets. The first step after changing the title (which is the change above) is in the project-wide css, which for me is project-wide sass. I have to learn sass for this. No problem, it's probably not hard. Without learning any of what sass is, I just removed all semicolons and curly braces and fixed the tabs. Compiled, all is good.
