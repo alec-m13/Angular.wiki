@@ -1,3 +1,5 @@
+This entry is for defining the game and structuring the build. I came up with this game and I like it, so I intend to use it for other languages too.
+
 The game is tic-tac-toe with an extra rule involving topological quotients (i.e. portals). After a little thought it will be more fun (and quite possibly better) to build this game locally, i.e. to define tiles, rather than globally defining the board first.
 
 # Board Structure
