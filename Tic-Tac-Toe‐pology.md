@@ -295,7 +295,7 @@ Think of each direction as a choice of edge(s). Flat directions are just the edg
     diagonal 3 | 2, 3
 ```
 
-Executing a step in a direction is much easier to understand if we just draw the relevant picture. Take the tile you are on, draw any adjacent tiles (there are at most 8 of these), and then do that step. For example, with [this](###Example-Board) board, suppose we are on tile 2. Draw the board with respect to tile 2, meaning orient tile 2 canonically (0 at top, increasing clockwise) and then fill in the rest of the board:
+Executing a step in a direction is much easier to understand if we just draw the relevant picture. Take the tile you are on, draw any adjacent tiles (there are at most 8 of these), and then do that step. For example, with [this](#example-board) board, suppose we are on tile 2. Draw the board with respect to tile 2, meaning orient tile 2 canonically (0 at top, increasing clockwise) and then fill in the rest of the board:
 ```
         o-------o-------o
         |   0   |   0   |
