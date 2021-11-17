@@ -6,4 +6,12 @@ Each tile has an id, a player, and edges. The first two are numbers and the edge
 
 Back to tile. The compiler was complaining about initialization so I set the player to default to 0 always, the id is in the constructor and it defaults to 0 but can be overridden, and the edges is set to a length 4 array full of nulls. Now it complains about injection tokens, so I'll have to check how that works.
 
-Right, that's what a service is for. So I'll build a service 
+Right, that's what a service is for. So I'll build a service `BoardService` which will initialize the board. That will be able to tell each tile what its id is. Actually I named it `Board` since Angular adds `Service` to the name. I set BoardService to have a function called `addTile` which takes a tile, adds it to the board array, and returns the index of that tile. I set `Tile`'s constructor to take a BoardService and set its id via the BoardService addBoard function. It feels a little circuitous but I can't really test it yet so we'll see. I set the id to be read only because it shouldn't be mutable.
+
+I want to make a board component, so I do that. Then I make the board service hold a board component instead of an array of tiles. A board component also holds the board service, hopefully I'm doing this right. I do love connecting everything to everything else. It usually turns out useful.
+
+Ok I have no game mechanics yet but I have boards and tiles so I'll see if I can get a display going. These are independent tiles so they should be drawn independently. I'll try to get tiles to draw as blocks and the board to list them. Ultimately there will be a game size setter, but I just want to see something work so I'll try to set up a classic board first.
+
+To simplify a little, I will get rid of the Board component and just have the Game component and Tile component. The Board service will contain the tile array which is the board, along with all the tile stuff, and the Game component will have all the configurable rules and that stuff. I had to delete a few references to the import which Angular had built itself, but that was fine. Board component is gone now. I also learned that in a *ngFor loop in HTML you can just add `<app-tile></app-tile>` and it magically refers to the for loop variable. Sweet.
+
+The final app is going to have a complicated viewing system (if I get that far). This viewing system will just be raw independent tiles.
