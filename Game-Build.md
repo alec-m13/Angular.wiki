@@ -1,0 +1,9 @@
+I want to build the game from a blank Angular app. I start by running `ng new Tic-Tac-Toe-pology` from the repo folder. I add routing, and I choose SCSS this time since it's more like CSS format than Sass was. The first thing I do is blank out the home page `app.component.html` file. So far so good.
+
+I want to start with the main event: the tile. Drawing the tile will be easy, it's just a box with certain borders and content. I will later want a separate tile view component, since it will be possible to need to render the same tile in different places eventually. This first component will be the canonical tile and I will call it `Tile`. I do this with `ng generate component tile`.
+
+Each tile has an id, a player, and edges. The first two are numbers and the edges are a 4-entry array of edges. I'll define an edge interface so that edges can be an array of those. This I do with `ng generate interface edge`. An edge has a face Tile called `tile` and an identifying number 0-3 called `edge`. There is an optional link to another edge, so there are two optional properties `link` which is of type `Edge` and `linkFlipped` which is boolean. That should cover edges for now, maybe I'll add some coloring options later.
+
+Back to tile. The compiler was complaining about initialization so I set the player to default to 0 always, the id is in the constructor and it defaults to 0 but can be overridden, and the edges is set to a length 4 array full of nulls. Now it complains about injection tokens, so I'll have to check how that works.
+
+Right, that's what a service is for. So I'll build a service 
