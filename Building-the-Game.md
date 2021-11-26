@@ -54,7 +54,7 @@ set.add(a);
 set.has(a) // this is true
 ```
 
-All the coordinates are [number, number] pairs so this was a design-breaking issue until I found a solution. I created a unification scheme which is basically an identity function but with changing the object reference. The idea is to plug in a coordinate pair and it will look if that pair has been encountered before. If so it will return the object reference to the previously encountered coordinate pair with the same xy values, and if not it will stash that coordinate pair and return it. See a 1d version here:
+All the coordinates are [number, number] pairs so this was a design-breaking issue until I came up with a solution. I created a unification scheme which is basically an identity function but with changing the object reference. The idea is to plug in a coordinate pair and it will look if that pair has been encountered before. If so it will return the object reference to the previously encountered coordinate pair with the same xy values, and if not it will stash that coordinate pair and return it. See a 1d version here:
 ```
 let stash = {};
 function unify(arr: [number]): [number] {
