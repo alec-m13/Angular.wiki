@@ -40,3 +40,22 @@ This works beautifully until I change the region. Grid Regions have `set` and `e
 I found a very helpful question on [stack exchange](https://stackoverflow.com/questions/46330070/angular-4-how-to-watch-an-object-for-changes) which basically says this isn't how Angular works. That's not surprising, since watching changes to an object is practically magic and Angular isn't magic. I could figure out how to hook into the change detection process and get it to work that way. I could also just modify the setter and eraser to notify the components of the change. Both of those feel like poor choices. Maybe I could try using a service and the service can deal with refresh pushes. That seems like a better choice, though I still don't really understand the point of a service. All the reference docs I've read just say "they're for anything."
 
 Ok after a little more reading and watching tutorials I have been convinced that there should be no function calls in the template, at least not like what I want to do. Instead I'll just keep the same structure I had originally and have a property `rendered` on `Grid Region` which the region itself will keep updated. Then the template can just refer to that rendered property and all will be well.
+
+_____________________
+
+I have spent a few days working out rendering the regions. I tried to keep it general to really hammer out the structure and utilize types and all that and it has gone well. One caveat was that sets and maps use object reference instead of value equivalence, so this:
+```
+let set = new Set<[number]>();
+set.add([0,0]);
+set.has([0,0]) // this is false
+
+let a = [0,0];
+set.add(a);
+set.has(a) // this is true
+```
+
+All the coordinates are [number, number] pairs so this was a design-breaking issue until I found a solution. I created a unification scheme which is basically an identity function but with changing the object reference. The idea is to plug in a coordinate pair and it will look if that pair has been encountered before. If so it will return the object reference to the previously encountered coordinate pair with the same xy values, and if not it will stash that coordinate pair and return it. That solved this particular issue.
+
+A lot of work went into figuring out the different stages of rendering. I came up with the concept of a rendering window which is an intermediate stage between region (with arbitrary shape) and rendered object (array of tile views). The rendering window wraps around the arbitrary shape and gives it a regular shape (rectangle), filling the empty spaces with a special null tile. This required removing null from all arrays so now everything is rendered as tile views only, no null. Null tiles are tiles with negative ids and they have special css to make them invisible. This also allowed for special border styles to demarcate holes vs window fluff. Keeping this general (wrt coordinate type and render type) was fun. I enjoy thinking abstractly.
+
+At this point the program can render a region. Just in case I didn't say it earlier a region is a subset of the reference grid (concretely a subset of the xy plane) filled with tile views. It's the program version of a chart, sort of a map from the board to the reference grid. They render now so it is much, much easier to visualize what is happening. I'll add a screenshot of the test region to show what I'm talking about here.
