@@ -54,8 +54,25 @@ set.add(a);
 set.has(a) // this is true
 ```
 
-All the coordinates are [number, number] pairs so this was a design-breaking issue until I found a solution. I created a unification scheme which is basically an identity function but with changing the object reference. The idea is to plug in a coordinate pair and it will look if that pair has been encountered before. If so it will return the object reference to the previously encountered coordinate pair with the same xy values, and if not it will stash that coordinate pair and return it. That solved this particular issue.
+All the coordinates are [number, number] pairs so this was a design-breaking issue until I found a solution. I created a unification scheme which is basically an identity function but with changing the object reference. The idea is to plug in a coordinate pair and it will look if that pair has been encountered before. If so it will return the object reference to the previously encountered coordinate pair with the same xy values, and if not it will stash that coordinate pair and return it. See a 1d version here:
+```
+let stash = {};
+function unify(arr: [number]): [number] {
+  return stash[arr[0]] || (stash[arr[0]] = arr);
+}
 
-A lot of work went into figuring out the different stages of rendering. I came up with the concept of a rendering window which is an intermediate stage between region (with arbitrary shape) and rendered object (array of tile views). The rendering window wraps around the arbitrary shape and gives it a regular shape (rectangle), filling the empty spaces with a special null tile. This required removing null from all arrays so now everything is rendered as tile views only, no null. Null tiles are tiles with negative ids and they have special css to make them invisible. This also allowed for special border styles to demarcate holes vs window fluff. Keeping this general (wrt coordinate type and render type) was fun. I enjoy thinking abstractly.
+let a = [0], b = [0];
+a === b; // false
+console.log(stash); // {}
+a === unify(a); // true
+console.log(stash); // {"0": a}, though it appears as {"0": [0]}
+b === unify(b); // false
+console.log(stash); // {"0": a}, unchanged
+unify(a) === unify(b); // true, intended use of unify
+```
+
+That solved this particular issue.
+
+A lot of work went into figuring out the different stages of rendering. I came up with the concept of a rendering window which is an intermediate stage between region (with arbitrary shape) and rendered object (array of tile views). The rendering window wraps around the arbitrary shape and gives it a regular shape (rectangle), filling the empty spaces with a special null tile. This required removing null from all arrays so now everything is rendered as tile views only, no null. Null tiles are tiles with negative ids and they have special css to make them invisible. This also allowed for special border styles to demarcate holes vs window fluff void. Keeping this general (wrt coordinate type and render type) was fun. I enjoy thinking abstractly.
 
 At this point the program can render a region. Just in case I didn't say it earlier a region is a subset of the reference grid (concretely a subset of the xy plane) filled with tile views. It's the program version of a chart, sort of a map from the board to the reference grid. They render now so it is much, much easier to visualize what is happening. I'll add a screenshot of the test region to show what I'm talking about here.
